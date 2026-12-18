@@ -14,6 +14,8 @@ function run(command) {
 const payload = {
   node: process.version,
   git: run('git --version'),
+  repo: run('git remote get-url origin'),
+  commit: run('git rev-parse HEAD'),
   machine: {
     os: os.platform(),
     cpus: os.cpus().length,
